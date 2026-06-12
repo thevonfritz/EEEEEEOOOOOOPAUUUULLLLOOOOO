@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AQUI É O PAULINHOOOOO</title>
+<style>
+  :root{
+    --vermelho:#e60012;
+    --vermelho-claro:#ff2a2a;
+    --preto:#0a0a0a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;overflow:hidden;}
+  body{
+    background:radial-gradient(circle at 50% 30%, #1a0000 0%, #000 70%);
+    font-family:'Arial Black', Impact, sans-serif;
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+    text-align:center;
+    position:relative;
+    padding:16px;
+  }
+
+  /* fundo com listras vermelhas/pretas em movimento */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:repeating-linear-gradient(
+      45deg,
+      rgba(230,0,18,.08) 0px,
+      rgba(230,0,18,.08) 20px,
+      transparent 20px,
+      transparent 40px
+    );
+    animation:slide 4s linear infinite;
+    z-index:0;
+    pointer-events:none;
+  }
+  @keyframes slide{
+    from{background-position:0 0;}
+    to{background-position:56px 56px;}
+  }
+
+  .wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2.5vh;max-height:100vh;}
+
+  /* HEADLINE */
+  h1{
+    font-size:clamp(2rem, 7vw, 6rem);
+    line-height:.95;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#fff;
+    position:relative;
+    text-shadow:
+      0 0 8px var(--vermelho),
+      0 0 20px var(--vermelho),
+      4px 4px 0 var(--preto);
+    animation:tremor .12s infinite, pulseGlow 1.6s ease-in-out infinite;
+  }
+  /* glitch duplicado */
+  h1::before, h1::after{
+    content:"AQUI É O PAULINHOOOOO, CARALHOOOOO";
+    position:absolute;
+    top:0;left:0;width:100%;
+    clip-path:inset(0 0 0 0);
+  }
+  h1::before{color:var(--vermelho-claro);animation:glitch1 2s infinite linear alternate;}
+  h1::after{color:#00e5ff;mix-blend-mode:screen;animation:glitch2 1.5s infinite linear alternate;}
+
+  @keyframes tremor{
+    0%{transform:translate(0,0);}
+    25%{transform:translate(-1px,1px);}
+    50%{transform:translate(1px,-1px);}
+    75%{transform:translate(-1px,-1px);}
+    100%{transform:translate(1px,1px);}
+  }
+  @keyframes pulseGlow{
+    0%,100%{text-shadow:0 0 8px var(--vermelho),0 0 20px var(--vermelho),4px 4px 0 var(--preto);}
+    50%{text-shadow:0 0 18px var(--vermelho-claro),0 0 45px var(--vermelho),4px 4px 0 var(--preto);}
+  }
+  @keyframes glitch1{
+    0%{transform:translate(0);}
+    20%{transform:translate(-4px,2px);}
+    40%{transform:translate(-3px,-2px);}
+    60%{transform:translate(3px,2px);}
+    80%{transform:translate(2px,-1px);}
+    100%{transform:translate(0);}
+  }
+  @keyframes glitch2{
+    0%{transform:translate(0);}
+    25%{transform:translate(4px,-2px);}
+    50%{transform:translate(3px,2px);}
+    75%{transform:translate(-3px,-1px);}
+    100%{transform:translate(0);}
+  }
+
+  /* FOTO */
+  .foto-box{
+    position:relative;
+    height:min(48vh, 56vw);
+    aspect-ratio:512/640;
+    border:6px solid var(--vermelho);
+    box-shadow:
+      0 0 0 4px #000,
+      0 0 25px var(--vermelho),
+      0 0 60px rgba(230,0,18,.6);
+    animation:bob 3s ease-in-out infinite;
+    overflow:hidden;
+  }
+  .foto-box img{
+    width:100%;height:100%;
+    object-fit:cover;
+    display:block;
+    filter:contrast(1.15) saturate(1.2);
+  }
+  /* tint vermelho piscando sobre a foto */
+  .foto-box::after{
+    content:"";
+    position:absolute;inset:0;
+    background:var(--vermelho);
+    mix-blend-mode:multiply;
+    opacity:.0;
+    animation:flash 2.5s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes flash{
+    0%,100%{opacity:0;}
+    50%{opacity:.35;}
+  }
+  @keyframes bob{
+    0%,100%{transform:translateY(0) rotate(-1deg);}
+    50%{transform:translateY(-12px) rotate(1deg);}
+  }
+
+  /* scanlines */
+  .scanlines{
+    position:fixed;inset:0;z-index:5;pointer-events:none;
+    background:repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,.0) 0px,
+      rgba(0,0,0,.0) 2px,
+      rgba(0,0,0,.25) 3px,
+      rgba(0,0,0,.25) 4px
+    );
+    mix-blend-mode:overlay;
+  }
+
+  .sub{
+    z-index:2;
+    font-size:clamp(1rem,3vw,1.6rem);
+    color:var(--vermelho-claro);
+    letter-spacing:6px;
+    text-transform:uppercase;
+    animation:pulseGlow 1.2s ease-in-out infinite;
+  }
+
+  /* texto do DROP */
+  .drop{
+    z-index:2;
+    font-size:clamp(1.1rem, 4.5vw, 2.6rem);
+    line-height:1;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    color:#fff;
+    -webkit-text-stroke:1px var(--vermelho);
+    text-shadow:0 0 10px var(--vermelho),0 0 30px var(--vermelho-claro);
+    animation:dropPunch .5s steps(2) infinite;
+  }
+  @keyframes dropPunch{
+    0%,100%{transform:scale(1) rotate(-1deg);}
+    50%{transform:scale(1.08) rotate(1deg);}
+  }
+
+  /* tela inicial pra liberar o som */
+  #start{
+    position:fixed;inset:0;z-index:50;
+    background:radial-gradient(circle at 50% 50%, #2a0000 0%, #000 80%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+    cursor:pointer;text-align:center;padding:20px;
+  }
+  #start h2{
+    font-size:clamp(2rem,9vw,5rem);
+    color:#fff;text-transform:uppercase;letter-spacing:4px;
+    text-shadow:0 0 12px var(--vermelho),0 0 30px var(--vermelho);
+    animation:pulseGlow 1s ease-in-out infinite;
+  }
+  #start p{
+    font-size:clamp(1rem,4vw,1.6rem);color:var(--vermelho-claro);
+    letter-spacing:6px;text-transform:uppercase;animation:tremor .15s infinite;
+  }
+  #start.hide{opacity:0;pointer-events:none;transition:opacity .4s;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>AQUI É O PAULINHOOOOO, CARALHOOOOO</h1>
+    <div class="foto-box">
+      <img src="paulinho.jpg" alt="Paulinho">
+    </div>
+    <p class="sub">★ É O PAULO ★</p>
+    <p class="drop">NEW GENNNN — FLASH EN TODA LA CARA</p>
+  </div>
+
+  <div class="scanlines"></div>
+
+  <audio id="som" src="paulinho.mp3" loop preload="auto"></audio>
+
+  <div id="start">
+    <h2>É O PAULINHO</h2>
+    <p>▶ CLICA PRA SENTIR O DROP</p>
+  </div>
+
+  <script>
+    const start = document.getElementById('start');
+    const som   = document.getElementById('som');
+    start.addEventListener('click', () => {
+      som.volume = 1;
+      som.play().catch(()=>{});
+      start.classList.add('hide');
+    });
+  </script>
+</body>
+</html>
